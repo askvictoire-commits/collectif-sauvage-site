@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#171D3A">
+<title>Ton profil Sauvage</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--ink:#171D3A;--pink:#F598FF;--peri:#94ABF9;--white:#fff;--display:"Anton",Impact,sans-serif;--body:"Epilogue",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--ink);color:var(--white);font:16px/1.5 var(--body);overflow-x:clip}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1}
+h1{font-size:clamp(3.2rem,11vw,7.5rem)}
+h2{font-size:clamp(2.2rem,6vw,3.6rem)}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:32px 0 64px}
+header .logo{width:190px;height:auto;display:block;margin-bottom:56px}
+header .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+header p{font-size:1.12rem;max-width:36ch}
+header p+p{margin-top:12px;color:var(--peri)}
+.star{color:var(--pink);animation:spin 14s linear infinite;display:block;margin-bottom:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{--bg:var(--ink);--fg:var(--white);--on:var(--pink);--onfg:var(--ink);--err:#FFB3BD;background:var(--bg);color:var(--fg);padding:64px 0}
+section.peri{--bg:var(--peri);--fg:var(--ink);--on:var(--ink);--onfg:var(--white);--err:#8A0F2A}
+section.pink{--bg:var(--pink);--fg:var(--ink);--on:var(--ink);--onfg:var(--white);--err:#8A0F2A}
+section .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 56px;align-items:start}
+section .hd p{margin-top:14px;max-width:32ch}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.f{border:0;padding:0;display:block}.f.w{grid-column:1/-1}
+.f>.l,legend{display:block;font-weight:700;font-size:1.05rem;padding:0;margin-bottom:4px}
+.hint{display:block;font-size:.9rem;margin-bottom:8px}
+.l small{font-weight:400;font-size:.9rem}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:28px;min-height:52px;padding:12px 20px;margin-top:4px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:8px 8px;background-position:right 28px center,right 20px center;background-repeat:no-repeat;padding-right:52px}
+select option{color:#171D3A;background:#fff}
+textarea{min-height:104px;resize:vertical;line-height:1.45}
+::placeholder{color:inherit;opacity:.65}
+:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chips span{display:flex;align-items:center;min-height:46px;padding:9px 20px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;line-height:1.25;transition:background .15s,color .15s}
+.chips input:checked+span{background:var(--on);color:var(--onfg);border-color:var(--on)}
+.chips input:focus-visible+span{outline:3px solid var(--on);outline-offset:3px}
+.months{display:grid;gap:18px;margin-top:10px}
+.months>div{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:12px}
+.months b{font-family:var(--display);font-weight:400;font-size:1.5rem;text-transform:uppercase}
+.months .chips{margin:0}
+.e{display:block;color:var(--err);font-weight:700;margin-top:8px}.e:empty{display:none}
+.btn{font-family:var(--display);text-transform:uppercase;font-size:1.6rem;line-height:1.1;min-height:64px;padding:14px 38px;border-radius:999px;border:2px solid var(--pink);background:transparent;color:var(--pink);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--pink);color:var(--ink)}.btn[disabled]{opacity:.55;cursor:progress}
+.btn.s{font-size:1.1rem;min-height:50px;padding:10px 26px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.drop{display:grid;gap:16px;justify-items:start}.drop ul{padding-left:20px;display:grid;gap:6px}
+.drop .btn{border-color:var(--ink);background:var(--ink);color:var(--white)}.drop .btn:hover{background:var(--white);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.send{padding:72px 0 80px}.send .in{display:block}
+.send h2{margin-bottom:16px}.send p{max-width:56ch;margin-bottom:24px}
+#msg{margin-top:20px;font-weight:600}#msg:empty{display:none}
+#done{display:none;min-height:100dvh;align-items:center;padding:64px 0}
+.sent #done{display:flex}.sent form,.sent header{display:none}
+#done h1{margin-bottom:20px}#done p{font-size:1.12rem;max-width:46ch;margin-bottom:28px}
+#done .sig{color:var(--peri);margin:48px 0 0;font-weight:600}
+.hp{position:absolute;left:-9999px}
+.note{background:var(--white);color:var(--ink);padding:10px 20px;text-align:center;font-weight:600;font-size:.95rem}
+@media(max-width:800px){header .row,section .in{grid-template-columns:minmax(0,1fr)}header .logo{margin-bottom:36px;width:160px}section{padding:48px 0}}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}.months>div{grid-template-columns:minmax(0,1fr);gap:8px}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.star{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<img class="logo" src="/logo-rose.svg" alt="Collectif Sauvage">
+<div class="row"><div><svg class="star" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><g stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M20 3V37M5 11L35 29M5 29L35 11"/></g></svg>
+<h1 id="hello">Ton profil Sauvage</h1></div>
+<div><p>On lance la prospection du collectif. Dis-nous ce que tu sais faire, ce que tu cherches et quand tu es dispo, pour recevoir les offres qui te correspondent.</p><p>10 minutes, visuels compris. Tes réponses arrivent par mail à Victoire.</p></div></div>
+</div></header>
+<form id="f" novalidate>
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div id="secs"></div>
+<section class="send"><div class="in"><h2>C'est tout bon ?</h2>
+<p>Tes réponses servent seulement à t'orienter les bonnes missions. Elles passent par Web3Forms, le service d'envoi du formulaire de contact du site. Pour les modifier plus tard, renvoie simplement le formulaire.</p>
+<button class="btn" id="go">Envoyer mon profil</button>
+<div id="msg" role="alert"></div></div></section>
+</form>
+<div id="done" tabindex="-1"><div class="in"><h1>Merci&nbsp;!</h1><p id="donetxt"></p><p id="rappel">Pense à déposer tes visuels, si ce n'est pas déjà fait.</p><div class="acts"><a class="btn s dossier" target="_blank" rel="noopener">Ouvrir le dossier</a><button class="btn s" id="copy" type="button">Copier mes réponses</button></div><p class="sig">Collectivement indépendants, indéfectiblement Sauvages&nbsp;!</p></div></div>
+<script>
+{
+const PREVIEW=false;
+// Clé publique du formulaire de contact du site : les mails partent vers hello@collectifsauvage.fr
+const KEY='a3566971-f219-485d-8ead-014052603c2f';
+const EXP=['Stratégie','Identité de marque','Social media','Photo / vidéo','Motion design','Publicité','Podcast','SEO & Acquisition','UX / Webdesign','Développement web','Événementiel','Gestion de projet','IA'];
+// slug : [prénom, métier, expertises, mots-clés, site]. Le lien #slug préremplit le formulaire.
+const FREES={
+victoire:['Victoire','Direction artistique, identité, UX/UI, visuels IA',['Identité de marque','UX / Webdesign','IA'],'identité visuelle, charte graphique, logo, direction artistique, maquettes, UX, UI, refonte site','smoothstudio.fr'],
+zoe:['Zoë','Événementiel, direction artistique',['Événementiel'],"événementiel, organisation d'événement, séminaire, scénographie",'salty-event.com'],
+jeanne:['Jeanne','Graphiste : interfaces, identité, publicité',['Identité de marque','UX / Webdesign','Publicité'],'graphisme, identité visuelle, print, affiches, campagne, PAO','lesfillesdusurf.com'],
+william:['William','Identité, publicité',['Identité de marque','Publicité'],'identité visuelle, publicité, campagne, création graphique','williamsanz.fr'],
+quentin:['Quentin','Développement web',['Développement web'],'développement web, site internet, WordPress, intégration, maintenance','quentinroussel.fr'],
+nicolas:['Nicolas','Agents IA et développement',['Développement web','IA'],'agents IA, automatisation, chatbot, développement','nico-pro.com'],
+lionel:['Lionel','Consultant IA, agents et automatisations',['IA'],'intelligence artificielle, formation IA, acculturation IA, automatisation, agents','mister-anderson.ai'],
+marie:['Marie','SEO et Pinterest',['SEO & Acquisition','Social media'],'SEO, référencement naturel, GEO, audit SEO, Pinterest, contenus web','linkedin.com/in/marie-lainé'],
+kathleen:['Kathleen','Stratégie et social media',['Stratégie','Social media'],'réseaux sociaux, community management, stratégie de communication, social media','linkedin.com/in/kathleen-van-den-bril-4a395115'],
+romain:['Romain','Stratégie de contenu, podcast',['Stratégie','Podcast'],'stratégie éditoriale, contenus, podcast, rédaction','linkedin.com/in/romainferrand'],
+pierre:['Pierre','Photo et vidéo',['Photo / vidéo'],'photographie, reportage, vidéo, tournage','pierrefrechou.com'],
+fred:['Fred','Photo, vidéo, motion design',['Photo / vidéo','Motion design'],'motion design, animation, vidéo, montage','g-3.studio'],
+emilien:['Emilien','Événementiel, régie, identité, publicité',['Événementiel','Identité de marque','Publicité'],'régie, événementiel, production, salon','linkedin.com/in/emiliengeney'],
+valentine:['Valentine','Gestion de projet',['Événementiel','Gestion de projet'],'gestion de projet, coordination, chef de projet, AMO','valentinerolaz.squarespace.com']};
+// Drive partagé > 12_Prospection > Ressources des Sauvages, un sous-dossier par free
+const ROOT='1Pca9PjK3PsEAgU5_CSW-W9E4CYzK0K48';
+const DOSSIERS={victoire:'1XoCph9HhWhDwD7K63oRZeCGQC_yqoIsm',zoe:'1kVKV83bhQOn9cg3SyoxofeML5rM6rIVZ',jeanne:'1q4MEJsydCHXgj-rkf_0_QChppMuU0TE_',pierre:'14wLRkb1kFWA9kx0R1TJ9TXg_b4dCTGON',william:'1d8hQIw_JYgsFK3C5SUP4ueBTEijugfFW',fred:'1E9WqcKt2GqeHmTno6w66nAfWPL_ZVKJ4',quentin:'1gtExbZCAisc4_-QuWYOUa66JntS3dMtq',nicolas:'10ae5NJazIBFqsNfuX7Fcp8aIehXfHqJa',lionel:'1tq-INF_9zYiNeqUtDs6nB7-gP0Sztpku',marie:'1i1V5AwORoiA35CF0u2Ou3Ybr6Fd0BjNf',kathleen:'1ghd3oV2AHDOlgxipeFNeN-hu8Cj9P1Ry',romain:'1wJntei52DHbEas9nT_gYJ3Lt9NL7G66B',emilien:'1DU2Zyjj5hFhctLGTHQfO1YcoTp3JO0eK',valentine:'1SpBgC5b-bWKM5R8ZU3LmT_DQoH7QdW00'};
+const DISPO=['Bien dispo','Un peu','Pas du tout'];
+// t : select, text, email, area, multi, one, months · r : message si obligatoire et vide · w : pleine largeur
+const SECS=[
+{c:'peri',h:'Toi',p:"Choisis ton prénom : on a prérempli ce qu'on sait déjà. Corrige tout ce qui est faux.",f:[
+ {k:'free',l:'Qui es-tu ?',t:'select',r:'Choisis ton prénom.'},
+ {k:'email',l:'Le mail où recevoir les offres',t:'email',r:'Indique un mail valide.'},
+ {k:'site',l:'Ton site ou portfolio à montrer',t:'text',w:1}]},
+{c:'',h:'Ton métier',p:'Ce sont tes mots-clés qui déclenchent la recherche. Plus ils sont précis, mieux on chasse.',f:[
+ {k:'metier',l:'Ton métier en une phrase',t:'text',w:1,r:'Dis-nous ton métier.'},
+ {k:'expertises',l:'Tes expertises',t:'multi',o:EXP,w:1},
+ {k:'motscles',l:'Tes mots-clés',hint:'Sépare-les par des virgules.',t:'area',w:1},
+ {k:'refs',l:'2 ou 3 projets dont tu es fier·e',hint:'Un nom de client ou un lien suffit.',t:'area',w:1},
+ {k:'non',l:'Ce que tu ne veux plus faire',t:'area',w:1}]},
+{c:'peri',h:'Tes visuels',p:"Sans images de tes projets, impossible de te présenter à un client. C'est l'étape la plus importante.",f:[
+ {k:'depot',t:'drop',w:1},
+ {k:'visuels',l:'Tes visuels, où en es-tu ?',t:'one',o:["C'est déposé",'Je le fais cette semaine',"J'ai besoin d'un coup de main"],w:1,r:'Dis-nous où tu en es avec tes visuels.'}]},
+{c:'pink',h:'Ce que tu cherches',p:'Coche tout ce qui te va.',f:[
+ {k:'missions',l:'Quelles missions veux-tu recevoir ?',t:'multi',o:['À plusieurs, avec le collectif','En solo, client direct',"En marque blanche pour une agence",'Formation, atelier'],w:1,r:'Coche au moins un type de mission.'},
+ {k:'format',l:'Sous quel format ?',t:'multi',o:['Projet ponctuel','Client récurrent','Renfort à temps partiel','Renfort à temps plein'],w:1},
+ {k:'zone',l:'Où ?',t:'multi',o:['À distance','Pays Basque et Landes','Pau, Toulouse','Partout en France'],w:1},
+ {k:'secteurs',l:'Les secteurs que tu vises',t:'text',ph:'surf, santé, BTP, tech…'},
+ {k:'secteursnon',l:'Ceux que tu refuses',t:'text'},
+ {k:'budget',l:'Budget minimum <small>(facultatif)</small>',hint:"En dessous, on ne t'envoie pas l'offre.",t:'text',ph:'par exemple 800 €',w:1}]},
+{c:'',h:'Tes dispos',p:"Une idée suffit, on te demandera confirmation avant de t'engager sur quoi que ce soit.",f:[
+ {k:'dispo',l:'Sur les trois prochains mois',t:'months',o:['Janvier','Février','Mars'],w:1,r:'Indique ta dispo pour chaque mois.'},
+ {k:'dispoplus',l:'À savoir sur ton planning',t:'text',ph:'jours fixes, congés, gros projet en cours…',w:1}]},
+{c:'peri',h:'Appels d’offre',p:"Sur un marché public, on répond en groupement de freelances : chacun signe et facture sa part.",f:[
+ {k:'ao',l:'Partant·e pour répondre en groupement ?',t:'one',o:['Oui','À voir selon le projet','Non'],w:1},
+ {k:'papiers',l:'Tes documents à jour',t:'multi',o:['Attestation Urssaf','Assurance RC pro','Aucun pour l’instant'],w:1}]},
+{c:'pink',h:'Tes besoins',p:'La prospection doit te servir. Dis-nous ce qui te bloque aujourd’hui.',f:[
+ {k:'besoins',l:'De quoi as-tu besoin ?',t:'multi',o:['Plus de clients','De plus gros projets','Des clients réguliers','Mieux présenter mon offre','Un portfolio à jour','De l’aide sur les devis','Un binôme sur mes projets','Plus de visibilité'],w:1},
+ {k:'attentes',l:'Ce que tu attends du collectif cette année',t:'area',w:1},
+ {k:'leads',l:'Un contact ou une piste à partager ?',hint:'Tout le monde peut apporter des leads.',t:'area',w:1}]}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const F=SECS.flatMap(s=>s.f).filter(d=>d.t!=='drop'),form=$('#f');
+const chips=(n,type,opts,lab)=>`<div class="chips"${lab?` role="radiogroup" aria-label="${lab}"`:''}>${opts.map((o,i)=>`<label><input type="${type}" id="${n}-${i}" name="${n}" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
+const drop=`<div class="f w drop"><p><b>Dépose dans ton dossier Drive ce que tu aimes montrer :</b></p><ul><li>les visuels de 3 à 5 projets que tu aimes bien : images, vidéos, captures, PDF ;</li><li>pour chaque projet, le nom du client et ce que tu as fait, en deux lignes ;</li><li>ton portfolio, ton logo et une photo de toi, si tu en as.</li></ul><a class="btn s dossier" target="_blank" rel="noopener">Ouvrir le dossier</a><p>Utilise le compte Google qui a accès au Drive du collectif. Dépose seulement ce que tes clients te laissent montrer.</p></div>`;
+const field=d=>{if(d.t==='drop')return drop;const cls=`f${d.w?' w':''}`,hint=d.hint?`<span class="hint">${d.hint}</span>`:'',e=`<span class="e" id="e-${d.k}"></span>`;
+ if(['multi','one','months'].includes(d.t)){const body=d.t==='months'?`<div class="months">${d.o.map((m,i)=>`<div><b>${m}</b>${chips(d.k+i,'radio',DISPO,m)}</div>`).join('')}</div>`:chips(d.k,d.t==='one'?'radio':'checkbox',d.o);
+  return `<fieldset class="${cls}" data-k="${d.k}"><legend>${d.l}</legend>${hint}${body}${e}</fieldset>`}
+ const a=`id="${d.k}" name="${d.k}" aria-describedby="e-${d.k}"${d.ph?` placeholder="${d.ph}"`:''}`;
+ const inp=d.t==='select'?`<select ${a}><option value="">Ton prénom</option>${Object.entries(FREES).sort((x,y)=>x[1][0].localeCompare(y[1][0],'fr')).map(([s,v])=>`<option value="${s}">${v[0]}</option>`).join('')}</select>`:d.t==='area'?`<textarea ${a}></textarea>`:`<input type="${d.t}" ${a}${d.t==='email'?' autocomplete="email" inputmode="email"':''}>`;
+ return `<div class="${cls}" data-k="${d.k}"><label class="l" for="${d.k}">${d.l}</label>${hint}${inp}${e}</div>`};
+$('#secs').innerHTML=SECS.map(s=>`<section class="${s.c}"><div class="in"><div class="hd"><h2>${s.h}</h2><p>${s.p}</p></div><div class="fields">${s.f.map(field).join('')}</div></div></section>`).join('');
+const checked=n=>$$(`[name="${n}"]:checked`).map(x=>x.value);
+const get=d=>d.t==='multi'||d.t==='one'?checked(d.k).join(', '):d.t==='months'?(d.o.map((m,i)=>[m,checked(d.k+i)[0]]).filter(x=>x[1]).map(x=>x.join(' : ')).join(' · ')):d.t==='select'?(FREES[$('#'+d.k).value]||[''])[0]:$('#'+d.k).value.trim();
+const missing=d=>d.t==='months'?d.o.some((m,i)=>!checked(d.k+i).length):d.t==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get(d)):!get(d);
+const label=d=>d.l.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').replace(/\s*\?$/,'').trim();
+const err=(d,on)=>{$('#e-'+d.k).textContent=on?d.r:'';const i=$('#'+d.k);if(i)i.setAttribute('aria-invalid',on)};
+// Brouillon gardé dans le navigateur de la personne, effacé à l'envoi
+const DK='profil-sauvage';
+const save=()=>{try{localStorage.setItem(DK,JSON.stringify($$('#secs input,#secs select,#secs textarea').map(e=>[e.id,['checkbox','radio'].includes(e.type)?e.checked:e.value])))}catch{}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(DK));if(!d)return false;d.forEach(([i,v])=>{const e=document.getElementById(i);if(e)typeof v==='boolean'?e.checked=v:e.value=v});return !!$('#free').value}catch{return false}};
+const greet=()=>{const k=$('#free').value,v=FREES[k];$$('.dossier').forEach(a=>{a.href='https://drive.google.com/drive/folders/'+(DOSSIERS[k]||ROOT);a.textContent=v?`Ouvrir le dossier ${/^[EÉ]/.test(v[0])?"d'":'de '}${v[0]}`:'Ouvrir le dossier'});$('#hello').textContent=v?`Salut ${v[0]} !`:'Ton profil Sauvage'};
+const fill=s=>{const v=FREES[s];$('#free').value=v?s:'';if(v){$('#metier').value=v[1];$('#motscles').value=v[3];$('#site').value=v[4];$$('[name=expertises]').forEach(c=>c.checked=v[2].includes(c.value));err(F[0],false);err(F.find(d=>d.k==='metier'),false)}greet()};
+const start=()=>{const s=location.hash.slice(1).toLowerCase(),had=load();if(FREES[s]&&!(had&&$('#free').value===s))fill(s);else greet()};
+start();addEventListener('hashchange',start);
+$('#free').addEventListener('change',e=>{fill(e.target.value);save()});
+form.addEventListener('input',e=>{save();const w=e.target.closest('[data-k]'),d=w&&F.find(x=>x.k===w.dataset.k);if(d?.r&&$('#e-'+d.k).textContent)err(d,missing(d))});
+let text='';
+const finish=()=>{try{localStorage.removeItem(DK)}catch{}$('#donetxt').textContent=PREVIEW?"Aperçu : rien n'a été envoyé. En ligne, Victoire reçoit ce profil par mail.":'Ton profil est parti chez Victoire. On te fait signe dès qu’une offre te correspond.';$('#rappel').hidden=checked('visuels')[0]==="C'est déposé";document.body.classList.add('sent');scrollTo(0,0);$('#done').focus()};
+form.addEventListener('submit',async ev=>{ev.preventDefault();$('#msg').textContent='';
+ const bad=F.filter(d=>d.r).filter(d=>{const m=missing(d);err(d,m);return m});
+ if(bad.length){$('#msg').textContent=bad.length>1?`Il manque ${bad.length} réponses : ${bad.map(label).join(', ')}.`:`Il manque une réponse : ${label(bad[0])}.`;$(`[data-k="${bad[0].k}"]`).scrollIntoView({block:'center'});$(`[data-k="${bad[0].k}"]`).querySelector('input,select,textarea').focus({preventScroll:true});return}
+ const rows=F.map(d=>[label(d),get(d)||'-']),name=get(F[0]),email=get(F[1]);
+ text=rows.map(r=>r.join(' : ')).join('\n');
+ if(PREVIEW)return finish();
+ const b=$('#go');b.disabled=true;b.textContent='Envoi en cours…';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:`Profil Sauvage : ${name}`,from_name:'Profils Sauvages',name,email,replyto:email,botcheck:form.botcheck.checked,...Object.fromEntries(rows.slice(2)),'Dossier Drive':$('.dossier').href})});
+  const j=await r.json();if(!r.ok||!j.success)throw 0;finish()}
+ catch{$('#msg').textContent="L'envoi n'a pas marché. Tes réponses sont gardées sur cette page : réessaie dans un instant."}
+ b.disabled=false;b.textContent='Envoyer mon profil'});
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copié'}catch{e.target.textContent='Copie impossible ici'}});
+}
+</script>
+</body>
+</html>
